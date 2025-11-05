@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Космос: Живое Пространство</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body class="night calm">
+
+  <!-- Звёздный фон -->
+  <div class="stars"></div>
+  <div class="stars stars2"></div>
+  <div class="stars stars3"></div>
+
+  <header class="hero-header">
+    <nav class="main-nav">
+      <ul>
+        <li><a href="index.html" class="active">Главная</a></li>
+        <li><a href="cosmos.html">О Космосе</a></li>
+        <li><a href="gallery.html">Галерея NASA</a></li>
+      </ul>
+    </nav>
+
+    <div class="hero-content">
+      <h1 class="hero-title">
+        <span class="glitch" data-text="КОСМОС">КОСМОС</span>
+      </h1>
+      <p class="hero-subtitle">Живое пространство, которое дышит вместе с тобой</p>
+      <div class="hero-buttons">
+        <a href="cosmos.html" class="btn-primary">Узнать больше</a>
+        <a href="gallery.html" class="btn-secondary">Смотреть звёзды</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-grid">
+    <section class="card animate-scroll" data-tilt>
+      <div class="card-inner">
+        <div class="card-icon">Galaxy</div>
+        <h3>Бесконечность</h3>
+        <p>Вселенная расширяется быстрее света. Мы — лишь пылинка во времени.</p>
+        <a href="cosmos.html" class="card-link">Читать</a>
+      </div>
+    </section>
+
+    <section class="card animate-scroll" data-tilt>
+      <div class="card-inner">
+        <div class="card-icon">Camera</div>
+        <h3>Галактика в кадре</h3>
+        <p>Ежедневные снимки от NASA. Звёзды рождаются прямо сейчас.</p>
+        <a href="gallery.html" class="card-link">Смотреть</a>
+      </div>
+    </section>
+
+    <section class="card animate-scroll extended" data-tilt>
+      <div class="card-inner">
+        <div class="card-icon">Rocket</div>
+        <h3>Следующий шаг</h3>
+        <p>Марс, Луна, астероиды. Человечество выходит за пределы.</p>
+        <a href="cosmos.html#mars" class="card-link">Подробнее</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="cosmic-footer">
+    <p>&copy; 2025 <strong>Космос: Живое Пространство</strong><br>
+       <em>Сайт, который чувствует время, устройство и твоё настроение.</em>
+    </p>
+  </footer>
+
+  <!-- Модалка -->
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <span class="close">×</span>
+      <h2>Добро пожаловать, путешественник!</h2>
+      <p>Этот сайт — живое космическое существо.<br>
+         Он меняется с тобой. Время. Настроение. Устройство.</p>
+      <button class="btn-primary" onclick="closeModal()">Понял!</button>
+    </div>
+  </div>
+
+  <!-- Выдвижная панель тем -->
+  <div class="theme-toggle">
+    <button class="fab" id="theme-fab">Тема</button>
+    <div class="theme-panel" id="theme-panel">
+      <h3>Время суток</h3>
+      <div class="switcher time-switcher">
+        <button data-time="morning">Утро</button>
+        <button data-time="day">День</button>
+        <button data-time="evening">Вечер</button>
+        <button data-time="night">Ночь</button>
+      </div>
+      <h3>Настроение</h3>
+      <div class="switcher mood-switcher">
+        <button data-mood="calm">Спокойный</button>
+        <button data-mood="energetic">Энергия</button>
+        <button data-mood="mysterious">Тайна</button>
+      </div>
+    </div>
+  </div>
+
+  <audio id="clickSound" src="https://www.soundjay.com/buttons/beep-07.mp3"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>

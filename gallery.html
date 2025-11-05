@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Галерея Космоса | NASA Live</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="night mysterious">
+
+  <header>
+    <nav>
+      <ul>
+        <li><a href="index.html">Главная</a></li>
+        <li><a href="cosmos.html">О Космосе</a></li>
+        <li><a href="gallery.html" class="active">Галерея</a></li>
+      </ul>
+    </nav>
+    <h1 class="title-orbit">NASA: Фото из космоса</h1>
+  </header>
+
+  <main class="container">
+    <div id="gallery-grid" class="gallery-grid">
+      <p class="loading">Загружаем звёзды из космоса...</p>
+    </div>
+  </main>
+
+  <footer>
+    <p>Фото из <strong>NASA APOD</strong> — обновляется ежедневно.</p>
+  </footer>
+
+  <!-- Выдвижная панель тем -->
+  <div class="theme-toggle">
+    <button class="fab" id="theme-fab">Тема</button>
+    <div class="theme-panel" id="theme-panel">
+      <h3>Время суток</h3>
+      <div class="switcher time-switcher">
+        <button data-time="morning">Утро</button>
+        <button data-time="day">День</button>
+        <button data-time="evening">Вечер</button>
+        <button data-time="night">Ночь</button>
+      </div>
+      <h3>Настроение</h3>
+      <div class="switcher mood-switcher">
+        <button data-mood="calm">Спокойный</button>
+        <button data-mood="energetic">Энергия</button>
+        <button data-mood="mysterious">Тайна</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ТВОЙ API-КЛЮЧ
+    const API_KEY = 'FaarwV1hnM9a0vHR2Ytt8tZNANj0SZyug7XBoyrX';
+
+    fetch(`https://api.nasa.gov/planetary/apod?api_key=${API_KEY}&count=12`)
+      .then(r => r.json())
+      .then(data => {
+        const grid = document.getElementById('gallery-grid');
+        grid.innerHTML = '';
+
+        data.forEach(item => {
+          if (item.media_type === 'image') {
+            const card = document.createElement('div');
+            card.className = 'gallery-card animate-scroll';
+            card.innerHTML = `
+              <img src="${item.url}" alt="${item.title}" loading="lazy">
+              <div class="caption">
+                <h3>${item.title}</h3>
+                <p>${new Date(item.date).toLocaleDateString('ru-RU')}</p>
+              </div>
+            `;
+            grid.appendChild(card);
+          }
+        });
+
+        setTimeout(() => {
+          document.querySelectorAll('.gallery-card').forEach((el, i) => {
+            el.style.transitionDelay = `${i * 0.1}s`;
+            el.classList.add('visible');
+          });
+        }, 100);
+      })
+      .catch(() => {
+        const grid = document.getElementById('gallery-grid');
+        const fallback = [
+          { url: 'https://images-assets.nasa.gov/image/GSFC_20171208_5696_3840x3840/GSFC_20171208_5696_3840x3840~thumb.jpg', title: 'Галактика Андромеды', date: '2024-01-01' },
+          { url: 'https://images-assets.nasa.gov/image/PIA23647/PIA23647~thumb.jpg', title: 'Чёрная дыра M87', date: '2019-04-10' },
+          { url: 'https://images-assets.nasa.gov/image/PIA04937/PIA04937~thumb.jpg', title: 'Земля из космоса', date: '2003-07-21' },
+          { url: 'https://images-assets.nasa.gov/image/PIA23781/PIA23781~thumb.jpg', title: 'Марс: кратер Джезеро', date: '2021-02-18' },
+          { url: 'https://images-assets.nasa.gov/image/PIA16909/PIA16909~thumb.jpg', title: 'Туманность Ориона', date: '2013-01-01' },
+          { url: 'https://images-assets.nasa.gov/image/PIA21819/PIA21819~thumb.jpg', title: 'Сатурн: кольца', date: '2017-09-15' }
+        ];
+
+        fallback.forEach((img, i) => {
+          const card = document.createElement('div');
+          card.className = 'gallery-card animate-scroll';
+          card.innerHTML = `
+            <img src="${img.url}" alt="${img.title}" loading="lazy">
+            <div class="caption">
+              <h3>${img.title}</h3>
+              <p>${new Date(img.date).toLocaleDateString('ru-RU')}</p>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+
+        setTimeout(() => {
+          document.querySelectorAll('.gallery-card').forEach((el, i) => {
+            el.style.transitionDelay = `${i * 0.1}s`;
+            el.classList.add('visible');
+          });
+        }, 100);
+      });
+  </script>
+  <script src="./script.js"></script>
+</body>
+</html>

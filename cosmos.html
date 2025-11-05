@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>О Космосе | Живое Пространство</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto&display=swap" rel="stylesheet">
+</head>
+<body class="night calm">
+
+  <header class="cosmos-header">
+    <nav>
+      <ul>
+        <li><a href="index.html">Главная</a></li>
+        <li><a href="cosmos.html" class="active">О Космосе</a></li>
+        <li><a href="gallery.html">Галерея</a></li>
+      </ul>
+    </nav>
+    <h1 class="title-orbit">Космос: Бесконечность за пределами</h1>
+  </header>
+
+  <main class="container cosmos-page">
+    <section class="cosmos-fact animate-scroll">
+      <h2>1. Что такое космос?</h2>
+      <p>Космос — это <strong>всё пространство за пределами атмосферы Земли</strong>. Он включает миллиарды галактик, триллионы звёзд и бесконечное количество загадок.</p>
+      <div class="fact-img">
+        <img src="https://cdn.eso.org/images/screen/eso1738b.jpg" alt="Глубокое поле Хаббла" loading="lazy">
+      </div>
+    </section>
+
+    <section class="cosmos-fact animate-scroll">
+      <h2>2. Чёрные дыры</h2>
+      <p>Это <strong>области, где гравитация настолько сильна</strong>, что даже свет не может вырваться. В центре нашей галактики — Стрелец A*.</p>
+      <div class="fact-img">
+        <img src="https://images-assets.nasa.gov/image/PIA23647/PIA23647~thumb.jpg" alt="Первое фото чёрной дыры" loading="lazy">
+      </div>
+    </section>
+
+    <section class="cosmos-fact animate-scroll">
+      <h2>3. Жизнь во Вселенной?</h2>
+      <p>Уравнение Дрейка говорит: <strong>возможны миллионы цивилизаций</strong>. Мы ищем их с помощью радиотелескопов и зондов.</p>
+      <div class="fact-img">
+        <img src="https://images-assets.nasa.gov/image/PIA04937/PIA04937~thumb.jpg" alt="Земля из космоса" loading="lazy">
+      </div>
+    </section>
+
+    <div class="extended">
+      <section class="cosmos-fact animate-scroll">
+        <h2>4. Марс — наш новый дом?</h2>
+        <p>NASA и SpaceX планируют <strong>первые колонии к 2030-м</strong>. Вода, лёд, солнечная энергия — всё есть.</p>
+        <img src="https://cdn.eso.org/images/screen/eso1509a.jpg" alt="Марс" class="gallery-img" loading="lazy">
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <p>Космос ближе, чем кажется. <br> <em>Смотри вверх — там будущее.</em></p>
+  </footer>
+
+  <!-- Выдвижная панель тем -->
+  <div class="theme-toggle">
+    <button class="fab" id="theme-fab">Тема</button>
+    <div class="theme-panel" id="theme-panel">
+      <h3>Время суток</h3>
+      <div class="switcher time-switcher">
+        <button data-time="morning">Утро</button>
+        <button data-time="day">День</button>
+        <button data-time="evening">Вечер</button>
+        <button data-time="night">Ночь</button>
+      </div>
+      <h3>Настроение</h3>
+      <div class="switcher mood-switcher">
+        <button data-mood="calm">Спокойный</button>
+        <button data-mood="energetic">Энергия</button>
+        <button data-mood="mysterious">Тайна</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
